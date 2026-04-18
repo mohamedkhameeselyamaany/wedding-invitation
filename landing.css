@@ -1,0 +1,363 @@
+/* ============================================
+   landing.css — ستايل صفحة الدخول
+   ============================================ */
+
+/* ── المتغيرات الأساسية ── */
+:root {
+  --gold:        #C9A84C;
+  --gold-light:  #F0D080;
+  --gold-dark:   #8B6914;
+  --cream:       #FDF6E3;
+  --deep:        #1A1008;
+  --heart-red:   #C0392B;
+  --heart-shine: #E8A0A0;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  overflow: hidden;
+  background: var(--deep);
+}
+
+/* ============================================
+   WRAPPER & BACKGROUND
+   ============================================ */
+.landing-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* صورة الخلفية — غيّر الـ URL لصورة العروسين */
+/* صورة الخلفية — غيّر الـ URL لصورة العروسين */
+.landing-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    url('images/hero.jpg') center/cover no-repeat,
+    radial-gradient(ellipse at 30% 50%, #3D1F00 0%, #1A1008 60%, #0A0804 100%);
+z-index: 0;
+}
+
+
+/* Overlay ذهبي غامق */
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(10,8,4,0.75) 0%,
+    rgba(26,16,8,0.65) 40%,
+    rgba(61,31,0,0.55) 70%,
+    rgba(10,8,4,0.80) 100%
+  );
+  z-index: 1;
+}
+
+/* ============================================
+   PARTICLES (جسيمات ذهبية)
+   ============================================ */
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  opacity: 0;
+  animation: floatUp var(--dur, 6s) ease-in infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0) scale(1);   opacity: 0; }
+  10%  { opacity: 0.8; }
+  80%  { opacity: 0.3; }
+  100% { transform: translateY(-100vh) scale(0.3); opacity: 0; }
+}
+
+/* ============================================
+   CONTENT
+   ============================================ */
+.landing-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+/* بسم الله */
+.bismillah {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--gold-light);
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 20px rgba(201,168,76,0.5);
+}
+
+/* ============================================
+   HEART SECTION
+   ============================================ */
+.heart-section {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* أسماء جانبي القلب */
+.name-right,
+.name-left {
+  font-family: 'Amiri', serif;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 700;
+  color: var(--cream);
+  text-shadow:
+    0 0 30px rgba(201,168,76,0.6),
+    0 2px 4px rgba(0,0,0,0.5);
+  line-height: 1;
+}
+
+/* القلب */
+.heart-container {
+  position: relative;
+  width: clamp(80px, 15vw, 120px);
+  height: clamp(80px, 15vw, 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heart-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 15px rgba(192,57,43,0.7));
+  animation: heartbeat 1.4s ease-in-out infinite;
+}
+
+.heart-path {
+  fill: var(--heart-red);
+  stroke: var(--gold);
+  stroke-width: 2;
+}
+
+.heart-shine {
+  fill: white;
+  animation: shineFlicker 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  15%      { transform: scale(1.18); }
+  30%      { transform: scale(1); }
+  45%      { transform: scale(1.1); }
+  60%      { transform: scale(1); }
+}
+
+@keyframes shineFlicker {
+  0%,100% { opacity: 0.3; }
+  50%      { opacity: 0.7; }
+}
+
+/* العلامة & */
+.ampersand {
+  position: absolute;
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--gold-light);
+  text-shadow: 0 0 10px rgba(201,168,76,0.8);
+  z-index: 2;
+}
+
+/* ============================================
+   TITLES
+   ============================================ */
+.main-title h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  color: var(--gold-light);
+  font-weight: 700;
+  text-shadow: 0 0 25px rgba(201,168,76,0.4);
+  line-height: 1.3;
+}
+
+.main-title h2 {
+  font-family: 'Cairo', sans-serif;
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  color: var(--cream);
+  font-weight: 300;
+  opacity: 0.85;
+  letter-spacing: 0.08em;
+  margin-top: 0.3rem;
+}
+
+/* ============================================
+   ORNAMENT
+   ============================================ */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.ornament-line {
+  display: block;
+  width: clamp(60px, 12vw, 120px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.ornament-diamond {
+  color: var(--gold);
+  font-size: 0.6rem;
+  text-shadow: 0 0 8px var(--gold);
+}
+
+/* ============================================
+   DATE
+   ============================================ */
+.date-preview span {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--gold-light);
+  letter-spacing: 0.15em;
+  text-shadow: 0 0 15px rgba(201,168,76,0.5);
+}
+
+/* ============================================
+   ENTER BUTTON
+   ============================================ */
+.enter-btn {
+  position: relative;
+  padding: 0.9rem 3rem;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  font-family: 'Cairo', sans-serif;
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 0.4s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+}
+
+.enter-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+
+.enter-btn:hover::before { transform: scaleX(1); transform-origin: left; }
+.enter-btn:hover { color: var(--deep); }
+
+.btn-icon {
+  font-size: 0.75rem;
+  animation: spinGlow 3s linear infinite;
+}
+
+@keyframes spinGlow {
+  0%   { transform: rotate(0deg);   text-shadow: 0 0 6px var(--gold); }
+  50%  { text-shadow: 0 0 18px var(--gold-light); }
+  100% { transform: rotate(360deg); text-shadow: 0 0 6px var(--gold); }
+}
+
+/* ============================================
+   CORNER ORNAMENTS
+   ============================================ */
+.corner {
+  position: absolute;
+  z-index: 10;
+  color: var(--gold);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  opacity: 0.5;
+  line-height: 1;
+}
+
+.corner-tl { top: 1.5rem; right: 1.5rem; transform: rotate(0deg); }
+.corner-tr { top: 1.5rem; left: 1.5rem;  transform: rotate(90deg); }
+.corner-bl { bottom: 1.5rem; right: 1.5rem; transform: rotate(270deg); }
+.corner-br { bottom: 1.5rem; left: 1.5rem;  transform: rotate(180deg); }
+
+/* ============================================
+   TRANSITION OVERLAY
+   ============================================ */
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--deep);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.transition-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+.animate-fade-down  { animation: fadeDown 1s ease forwards; }
+.animate-fade-up    { animation: fadeUp 1s ease forwards; }
+.animate-slide-right{ animation: slideRight 1s ease forwards; }
+.animate-slide-left { animation: slideLeft 1s ease forwards; }
+
+.delay-1 { animation-delay: 0.3s; opacity: 0; animation-fill-mode: forwards; }
+.delay-2 { animation-delay: 0.6s; opacity: 0; animation-fill-mode: forwards; }
+.delay-3 { animation-delay: 0.9s; opacity: 0; animation-fill-mode: forwards; }
+.delay-4 { animation-delay: 1.2s; opacity: 0; animation-fill-mode: forwards; }
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-25px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 480px) {
+  .landing-content { gap: 0.9rem; padding: 1rem; }
+  .heart-section   { gap: 1rem; }
+  .corner          { font-size: 1.4rem; }
+}
